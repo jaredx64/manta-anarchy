@@ -1,0 +1,6 @@
+{
+    "model": "cylinder.obj",
+    "skins": [
+        "cylinder.mtl"
+    ]
+}

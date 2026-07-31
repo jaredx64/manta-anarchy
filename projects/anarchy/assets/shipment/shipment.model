@@ -1,0 +1,7 @@
+{
+	"model": "shipment.obj",
+	"skins":
+	[
+		"shipment.mtl"
+	]
+}

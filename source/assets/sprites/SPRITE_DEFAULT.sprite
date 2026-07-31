@@ -1,0 +1,8 @@
+{
+	"path": "SPRITE_DEFAULT.png",
+	"atlas": "default",
+
+	"count": 1,
+	"xorigin": 0,
+	"yorigin": 0,
+}

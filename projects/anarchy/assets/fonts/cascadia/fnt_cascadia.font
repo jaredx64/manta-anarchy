@@ -1,0 +1,7 @@
+{
+    "license": "cascadia_license.txt",
+    "default": "cascadia_regular.ttf",
+    "italic": "cascadia_italic.ttf",
+    "bold": "cascadia_bold.ttf",
+    "bold_italic": "cascadia_bold_italic.ttf"
+}

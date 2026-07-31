@@ -1,0 +1,52 @@
+#include <shader_api.hpp>
+
+#include <shaderlib/vertex_formats.h>
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+vertex_output VertexOutput
+{
+	float4 position position_out;
+};
+
+fragment_input FragmentInput
+{
+	float4 position position_in;
+};
+
+fragment_output FragmentOutput
+{
+	float4 color target( 0, COLOR );
+};
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+uniform_buffer( 0 ) UniformsPipeline
+{
+	float4x4 matrixModel;
+	float4x4 matrixView;
+	float4x4 matrixPerspective;
+	float4x4 matrixMVP;
+	float4x4 matrixModelInverse;
+	float4x4 matrixViewInverse;
+	float4x4 matrixPerspectiveInverse;
+	float4x4 matrixMVPInverse;
+};
+
+texture2D( 0, float4 ) textureColor;
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+void vertex_main( VertexPosition In, VertexOutput Out, UniformsPipeline Pipeline )
+{
+	Out.position = mul( Pipeline.matrixMVP, float4( In.position, 1.0 ) );
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+void fragment_main( FragmentInput In, FragmentOutput Out )
+{
+	Out.color = float4( 1.0, 0.0, 0.0, 1.0 );
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

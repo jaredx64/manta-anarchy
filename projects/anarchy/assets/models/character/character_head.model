@@ -1,0 +1,7 @@
+{
+	"model": "character_head.obj",
+	"skins":
+	[
+		"character_head.mtl"
+	]
+}

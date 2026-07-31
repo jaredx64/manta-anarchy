@@ -1,0 +1,8 @@
+{
+	"path": "ui_lobby_player.png",
+	"atlas": "ui",
+
+	"count": 3,
+	"xorigin": 0,
+	"yorigin": 0,
+}

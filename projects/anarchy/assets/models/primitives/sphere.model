@@ -1,0 +1,6 @@
+{
+    "model": "sphere.obj",
+    "skins": [
+        "sphere.mtl"
+    ]
+}

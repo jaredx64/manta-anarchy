@@ -1,0 +1,8 @@
+{
+	"path": "ui_lobby_background.png",
+	"atlas": "ui",
+
+	"count": 1,
+	"xorigin": 0,
+	"yorigin": 0,
+}

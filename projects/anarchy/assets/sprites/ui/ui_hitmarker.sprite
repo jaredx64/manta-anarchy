@@ -1,0 +1,8 @@
+{
+	"path": "ui_hitmarker.png",
+	"atlas": "ui",
+
+	"count": 1,
+	"xorigin": 21,
+	"yorigin": 21,
+}

@@ -1,0 +1,7 @@
+{
+	"model": "character.obj",
+	"skins":
+	[
+		"character.mtl"
+	]
+}

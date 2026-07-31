@@ -1,0 +1,175 @@
+{
+	"debug":
+	{
+		"compile":
+		{
+			"msvc":
+			{
+				"compilerFlags": "/DCOMPILE_DEBUG=1 /DMEMORY_ASSERTS=1 /Od /Z7",
+				"compilerFlagsWarnings": "/W4",
+				"linkerFlags": "/DEBUG"
+			},
+			"llvm":
+			{
+				"compilerFlags": "-DCOMPILE_DEBUG=1 -DMEMORY_ASSERTS=1 -g",
+				"compilerFlagsWarnings": "-Wall",
+				"linkerFlags": "-g"
+			},
+			"gnu":
+			{
+				"compilerFlags": "-DCOMPILE_DEBUG=1 -DMEMORY_ASSERTS=1 -g",
+				"compilerFlagsWarnings": "-Wall",
+				"linkerFlags": "-g"
+			}
+		},
+		"application":
+		{
+			"showTerminal": true
+		}
+	},
+
+	"debug-asan":
+	{
+		"compile":
+		{
+			"msvc":
+			{
+				"compilerFlags": "/DCOMPILE_DEBUG=1 /DMEMORY_ASSERTS=1 /fsanitize=address /Od /Z7",
+				"compilerFlagsWarnings": "/W4",
+				"linkerFlags": "/DEBUG"
+			},
+			"llvm":
+			{
+				"compilerFlags": "-DCOMPILE_DEBUG=1 -DMEMORY_ASSERTS=1 -fsanitize=address -g -O0",
+				"compilerFlagsWarnings": "-Wall",
+				"linkerFlags": "-g -fsanitize=address"
+			},
+			"gnu":
+			{
+				"compilerFlags": "-DCOMPILE_DEBUG=1 -DMEMORY_ASSERTS=1 -fsanitize=address -g -O0",
+				"compilerFlagsWarnings": "-Wall",
+				"linkerFlags": "-g -fsanitize=address"
+			}
+		},
+		"application":
+		{
+			"showTerminal": true
+		}
+	},
+
+	"release":
+	{
+		"compile":
+		{
+			"msvc":
+			{
+				"compilerFlags": "/Ox /GL",
+				"compilerFlagsWarnings": "",
+				"linkerFlags": "/LTCG"
+			},
+			"llvm":
+			{
+				"compilerFlags": "-O3 -flto",
+				"compilerFlagsWarnings": "",
+				"linkerFlags": "-flto"
+			},
+			"gnu":
+			{
+				"compilerFlags": "-O3 -flto",
+				"compilerFlagsWarnings": "",
+				"linkerFlags": "-flto"
+			}
+		},
+		"application":
+		{
+			"showTerminal": true
+		}
+	},
+
+	"distribute":
+	{
+		"compile":
+		{
+			"msvc":
+			{
+				"compilerFlags": "/Ox /GL",
+				"compilerFlagsWarnings": "",
+				"linkerFlags": "/LTCG"
+			},
+			"llvm":
+			{
+				"compilerFlags": "-O3 -flto",
+				"compilerFlagsWarnings": "",
+				"linkerFlags": "-flto"
+			},
+			"gnu":
+			{
+				"compilerFlags": "-O3 -flto",
+				"compilerFlagsWarnings": "",
+				"linkerFlags": "-flto"
+			}
+		},
+		"application":
+		{
+			"showTerminal": false
+		}
+	},
+
+	"debug-asan-server-headless":
+	{
+		"compile":
+		{
+			"msvc":
+			{
+				"compilerFlags": "/DHEADLESS_SERVER=1 /DHEADLESS=1 /DCOMPILE_DEBUG=1 /DMEMORY_ASSERTS=1 /fsanitize=address /Od /Z7",
+				"compilerFlagsWarnings": "/W4",
+				"linkerFlags": "/DEBUG"
+			},
+			"llvm":
+			{
+				"compilerFlags": "-DHEADLESS_SERVER=1 -DHEADLESS=1 -DCOMPILE_DEBUG=1 -DMEMORY_ASSERTS=1 -fsanitize=address -g -O0",
+				"compilerFlagsWarnings": "-Wall",
+				"linkerFlags": "-g -fsanitize=address"
+			},
+			"gnu":
+			{
+				"compilerFlags": "-DHEADLESS_SERVER=1 -DHEADLESS=1 -DCOMPILE_DEBUG=1 -DMEMORY_ASSERTS=1 -fsanitize=address -g -O0",
+				"compilerFlagsWarnings": "-Wall",
+				"linkerFlags": "-g -fsanitize=address"
+			}
+		},
+		"application":
+		{
+			"showTerminal": true
+		}
+	},
+
+	"release-server-headless":
+	{
+		"compile":
+		{
+			"msvc":
+			{
+				"compilerFlags": "/DHEADLESS_SERVER=1 /DHEADLESS=1 /Ox /GL",
+				"compilerFlagsWarnings": "",
+				"linkerFlags": "/LTCG"
+			},
+			"llvm":
+			{
+				"compilerFlags": "-DHEADLESS_SERVER=1 -DHEADLESS=1 -O3 -flto",
+				"compilerFlagsWarnings": "",
+				"linkerFlags": "-flto"
+			},
+			"gnu":
+			{
+				"compilerFlags": "-DHEADLESS_SERVER=1 -DHEADLESS=1 -O3 -flto",
+				"compilerFlagsWarnings": "",
+				"linkerFlags": "-flto"
+			}
+		},
+		"application":
+		{
+			"showTerminal": true
+		}
+	}
+}

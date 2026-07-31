@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+.vscode/
+node_modules/
+
+# Clangd
+.cache/
+compile_commands.json
+
+# Manta Engine
+boot-vcvars64.txt
+environment.json
+.cache
+projects/*/.manta
+projects/*/output/
+projects/*/packages/
+projects/*/build-info.json
+
+# System Cache
+.DS_Store

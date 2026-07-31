@@ -1,0 +1,8 @@
+{
+	"model": "test.obj",
+	"skins":
+	[
+		"test.mtl",
+		"test_alt.mtl"
+	]
+}

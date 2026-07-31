@@ -1,0 +1,6 @@
+{
+    "model": "capsule_cap.obj",
+    "skins": [
+        "capsule_cap.mtl"
+    ]
+}

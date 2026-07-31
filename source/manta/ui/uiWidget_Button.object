@@ -1,0 +1,110 @@
+#include <object_api.hpp>
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+HEADER_INCLUDES
+#include <core/list.hpp>
+#include <core/color.hpp>
+#include <manta/ui.hpp>
+#include <manta/console.hpp>
+
+SOURCE_INCLUDES
+#include <manta/draw.hpp>
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+OBJECT( UIWidget_Button )
+PARENT( UIWidget )
+
+CATEGORY( UI )
+BUCKET_SIZE( 64 )
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+PUBLIC Text label;
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+// PROTECTED void init() { INHERIT::init(); }
+
+
+// PROTECTED void free() { INHERIT::free(); }
+
+
+PROTECTED void update( const Delta delta )
+{
+	// Interaction State
+	const bool isInteractable = is_interactable();
+	const bool isHovering = isInteractable && is_hovering();
+
+	// Tweens
+	tweenf( tweenHover, isHovering ? 1.0f : 0.0f, 0.1f, delta, 0.01f );
+	tweenf( tweenAlert, 0.0f, 0.1f, delta, 0.01f );
+	tweenf( tweenError, 0.0f, 0.1f, delta, 0.01f );
+	tweenf( tweenClick, 0.0f, 0.1f, delta, 0.01f );
+
+	// Click
+	if( isHovering && Mouse::check_pressed( mb_left ) )
+	{
+		if( callbackOnInteract ) { callbackOnInteract( *context, id ); }
+		tweenClick = 1.0f;
+	}
+}
+
+
+PROTECTED void render( const Delta delta, const Alpha alpha )
+{
+	// Positions
+	const int_v2 b1 = int_v2( x, y ).multiply( context->matrix_get() );
+	const int_v2 b2 = int_v2( x + width, y + height ).multiply( context->matrix_get() );
+
+	// Colors
+	const Color colorMain = color_mix( color_mix( color, c_white, tweenHover * 0.25f ), c_lime, tweenClick );
+	const Color colorSide = color_mix( colorMain, c_black, 0.2f );
+
+	// Click Offset
+	constexpr int clickDepth = 3;
+	const int clickOffset = tweenClick * clickDepth;
+
+	// Side
+	draw_rectangle( b1.x, b1.y + clickOffset, b2.x, b2.y, colorSide * alpha );
+	draw_rectangle( b1.x, b1.y + clickOffset, b2.x, b2.y, c_black * alpha, true );
+
+	// Main
+	draw_rectangle( b1.x, b1.y + clickOffset, b2.x, b2.y - clickDepth + clickOffset, colorMain * alpha );
+	draw_rectangle( b1.x, b1.y + clickOffset, b2.x, b2.y - clickDepth + clickOffset, c_black * alpha, true );
+
+	// Label
+	const int_v2 labelDimensions = label.get_dimensions();
+	const int labelX = b1.x + width * 0.5f - labelDimensions.x * 0.5f;
+	const int labelY = b1.y + ( height - clickDepth ) * 0.5f - labelDimensions.y * 0.5f - 1 + clickOffset;
+	label.draw( labelX, labelY, alpha );
+
+	// Locked Overlay
+	if( locked ) { draw_rectangle( b1.x, b1.y + clickOffset, b2.x, b2.y, Color { 0, 0, 0, 150 } * alpha ); }
+}
+
+
+// PROTECTED void apply_matrix() { INHERIT::apply_matrix(); }
+
+
+// PROTECTED bool contains_point( const float_v2 point ) { }
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// PUBLIC API
+
+PUBLIC void set_label( const char *string )
+{
+	label.clear();
+	label.append( string );
+}
+
+
+PUBLIC void set_label( const char *string, TextFormat format )
+{
+	label.clear();
+	label.defaultFormat = format;
+	label.append( string );
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
